@@ -26,27 +26,27 @@ export interface IStorage {
   upsertUser(user: UpsertUser): Promise<User>;
   updateUserStripeInfo(userId: string, customerId: string, subscriptionId: string): Promise<User>;
   updateUserSubscription(userId: string, tier: string, status: string): Promise<User>;
-  
-  // GOAT operations
+
+  // G.O.A.T operations
   getAllGoats(): Promise<GoatWithStats[]>;
   getGoatsBySearch(search: string): Promise<Goat[]>;
   getGoatsBySport(sport: string): Promise<Goat[]>;
   getGoat(id: string): Promise<Goat | undefined>;
   createGoat(goat: InsertGoat): Promise<Goat>;
   updateGoatStats(goatId: string, totalVotes: number, winRate: number): Promise<void>;
-  
+
   // Battle operations
   getActiveBattles(): Promise<BattleWithGoats[]>;
   getBattle(id: string): Promise<BattleWithGoats | undefined>;
   createBattle(battle: InsertBattle): Promise<Battle>;
   updateBattleVotes(battleId: string, goat1Votes: number, goat2Votes: number): Promise<void>;
   endBattle(battleId: string, winnerId: string): Promise<void>;
-  
+
   // Voting operations
   getUserVoteForBattle(userId: string, battleId: string): Promise<Vote | undefined>;
   createVote(vote: InsertVote): Promise<Vote>;
   getBattleVotes(battleId: string): Promise<Vote[]>;
-  
+
   // Impact operations
   getAllImpactPrograms(): Promise<ImpactProgram[]>;
   createImpactProgram(program: InsertImpactProgram): Promise<ImpactProgram>;
@@ -106,7 +106,7 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  // GOAT operations
+  // G.O.A.T operations
   async getAllGoats(): Promise<GoatWithStats[]> {
     const result = await db
       .select({
@@ -127,7 +127,7 @@ export class DatabaseStorage implements IStorage {
       .leftJoin(battles, eq(goats.id, battles.goat1Id))
       .groupBy(goats.id)
       .orderBy(desc(goats.goatScore));
-    
+
     return result;
   }
 
@@ -173,11 +173,11 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(battles.createdAt));
 
     const battlesWithGoats: BattleWithGoats[] = [];
-    
+
     for (const battle of battleRecords) {
       const goat1 = await this.getGoat(battle.goat1Id);
       const goat2 = await this.getGoat(battle.goat2Id);
-      
+
       if (goat1 && goat2) {
         battlesWithGoats.push({
           ...battle,
@@ -186,7 +186,7 @@ export class DatabaseStorage implements IStorage {
         });
       }
     }
-    
+
     return battlesWithGoats;
   }
 
@@ -195,14 +195,14 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(battles)
       .where(eq(battles.id, id));
-      
+
     if (!battle) return undefined;
-    
+
     const goat1 = await this.getGoat(battle.goat1Id);
     const goat2 = await this.getGoat(battle.goat2Id);
-    
+
     if (!goat1 || !goat2) return undefined;
-    
+
     return {
       ...battle,
       goat1,

@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import MembershipTiers from "@/components/ui/membership-tiers";
 import BattleVoting from "@/components/ui/battle-voting";
 import GoatGrid from "@/components/ui/goat-grid";
-import ImpactDashboard from "@/components/ui/impact-dashboard";
+
 
 export default function Home() {
   const { user } = useAuth();
@@ -121,7 +121,7 @@ export default function Home() {
 
       {/* Impact Dashboard */}
       <section id="impact" className="py-16">
-        <ImpactDashboard />
+        
       </section>
     </div>
   );

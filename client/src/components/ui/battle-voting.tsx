@@ -109,7 +109,7 @@ export default function BattleVoting() {
         <Card className="navy-card">
           <CardContent className="p-8 text-center">
             <h4 className="text-2xl font-bold mb-4">No Active Battles</h4>
-            <p className="text-gray-400">Check back later for epic GOAT showdowns!</p>
+            <p className="text-gray-400">Check back later for epic G.O.A.T showdowns!</p>
           </CardContent>
         </Card>
       </div>
@@ -137,7 +137,7 @@ export default function BattleVoting() {
         </CardHeader>
 
         <div className="grid md:grid-cols-2 gap-0">
-          {/* GOAT 1 */}
+          {/* G.O.A.T 1 */}
           <div className="p-8 border-r border-gray-700 hover:bg-[var(--navy-dark)]/50 transition-colors">
             <div className="text-center">
               <div className="w-32 h-32 rounded-full mx-auto mb-6 bg-gradient-to-br from-goat-gold to-yellow-600 flex items-center justify-center text-4xl font-bold text-black">
@@ -176,7 +176,7 @@ export default function BattleVoting() {
             </div>
           </div>
 
-          {/* GOAT 2 */}
+          {/* G.O.A.T 2 */}
           <div className="p-8 hover:bg-[var(--navy-dark)]/50 transition-colors">
             <div className="text-center">
               <div className="w-32 h-32 rounded-full mx-auto mb-6 bg-gradient-to-br from-goat-purple to-purple-600 flex items-center justify-center text-4xl font-bold text-white">

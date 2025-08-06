@@ -41,11 +41,11 @@ export default function GoatGrid({ sport, limit }: GoatGridProps) {
     return (
       <div className="text-center py-12">
         <div className="text-6xl mb-4">🤷‍♂️</div>
-        <h3 className="text-2xl font-bold mb-2">No GOATs Found</h3>
+        <h3 className="text-2xl font-bold mb-2">No G.O.A.T.s Found</h3>
         <p className="text-gray-400">
           {sport !== 'all' 
-            ? `No GOATs found for ${sport}. Try selecting a different sport.`
-            : 'No GOATs available right now. Check back later!'
+            ? `No G.O.A.T.s found for ${sport}. Try selecting a different sport.`
+            : 'No G.O.A.T.s available right now. Check back later!'
           }
         </p>
       </div>
@@ -73,27 +73,27 @@ export default function GoatGrid({ sport, limit }: GoatGridProps) {
           key={goat.id} 
           className="navy-card overflow-hidden hover:border-goat-purple/50 transition-all cursor-pointer transform hover:scale-105"
         >
-          {/* GOAT Avatar */}
+          {/* G.O.A.T Avatar */}
           <div className={`h-48 bg-gradient-to-br ${getScoreGradient(goat.goatScore || 0)} flex items-center justify-center text-4xl font-bold text-white`}>
             {goat.name.split(' ').map(n => n[0]).join('')}
           </div>
-          
+
           <CardContent className="p-6">
             <h5 className="text-xl font-bold mb-2">{goat.name}</h5>
             <p className="text-gray-400 text-sm mb-3 capitalize">
               {goat.sport} {goat.description && `• ${goat.description}`}
             </p>
-            
+
             <div className="flex justify-between items-center mb-4">
               <span className={`font-semibold ${getScoreColor(goat.goatScore || 0)}`}>
-                GOAT Score: {goat.goatScore || 0}
+                G.O.A.T Score: {goat.goatScore || 0}
               </span>
               <span className="text-sm text-gray-500 flex items-center">
                 <Trophy className="w-3 h-3 mr-1" />
                 {goat.championships || 0}
               </span>
             </div>
-            
+
             <div className="mb-4">
               <Progress 
                 value={goat.goatScore || 0} 
@@ -133,10 +133,10 @@ export default function GoatGrid({ sport, limit }: GoatGridProps) {
         <Card className="navy-card flex items-center justify-center p-8 md:col-span-2 lg:col-span-4">
           <div className="text-center">
             <Star className="w-12 h-12 text-goat-gold mx-auto mb-4" />
-            <h4 className="text-2xl font-bold mb-2">More GOATs Coming Soon!</h4>
+            <h4 className="text-2xl font-bold mb-2">More G.O.A.T.s Coming Soon!</h4>
             <p className="text-gray-400 mb-4">We're constantly adding new legendary athletes</p>
             <Button className="goat-gradient">
-              Suggest a GOAT
+              Suggest a G.O.A.T
             </Button>
           </div>
         </Card>
