@@ -166,44 +166,47 @@ export class DatabaseStorage implements IStorage {
 
   // Battle operations
   async getActiveBattles(): Promise<BattleWithGoats[]> {
-    const result = await db
-      .select({
-        battle: battles,
-        goat1: goats,
-        goat2: goats,
-      })
+    const battleRecords = await db
+      .select()
       .from(battles)
-      .innerJoin(goats, eq(battles.goat1Id, goats.id))
-      .innerJoin(goats, eq(battles.goat2Id, goats.id))
       .where(eq(battles.status, "active"))
       .orderBy(desc(battles.createdAt));
 
-    return result.map(row => ({
-      ...row.battle,
-      goat1: row.goat1,
-      goat2: row.goat2,
-    }));
+    const battlesWithGoats: BattleWithGoats[] = [];
+    
+    for (const battle of battleRecords) {
+      const goat1 = await this.getGoat(battle.goat1Id);
+      const goat2 = await this.getGoat(battle.goat2Id);
+      
+      if (goat1 && goat2) {
+        battlesWithGoats.push({
+          ...battle,
+          goat1,
+          goat2,
+        });
+      }
+    }
+    
+    return battlesWithGoats;
   }
 
   async getBattle(id: string): Promise<BattleWithGoats | undefined> {
-    const result = await db
-      .select({
-        battle: battles,
-        goat1: goats,
-        goat2: goats,
-      })
+    const [battle] = await db
+      .select()
       .from(battles)
-      .innerJoin(goats, eq(battles.goat1Id, goats.id))
-      .innerJoin(goats, eq(battles.goat2Id, goats.id))
       .where(eq(battles.id, id));
-
-    const [row] = result;
-    if (!row) return undefined;
-
+      
+    if (!battle) return undefined;
+    
+    const goat1 = await this.getGoat(battle.goat1Id);
+    const goat2 = await this.getGoat(battle.goat2Id);
+    
+    if (!goat1 || !goat2) return undefined;
+    
     return {
-      ...row.battle,
-      goat1: row.goat1,
-      goat2: row.goat2,
+      ...battle,
+      goat1,
+      goat2,
     };
   }
 

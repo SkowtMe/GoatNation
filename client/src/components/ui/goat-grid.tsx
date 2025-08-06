@@ -12,7 +12,7 @@ interface GoatGridProps {
 
 export default function GoatGrid({ sport, limit }: GoatGridProps) {
   const { data: goats, isLoading } = useQuery({
-    queryKey: ["/api/goats", { sport: sport !== 'all' ? sport : undefined }],
+    queryKey: sport !== 'all' ? ["/api/goats", `sport=${sport}`] : ["/api/goats"],
     staleTime: 60000, // 1 minute
   });
 
