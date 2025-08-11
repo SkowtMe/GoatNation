@@ -22,7 +22,7 @@ const tiers = [
   {
     id: 'super',
     name: 'Super',
-    price: '$45',
+    price: '$25',
     icon: Crown,
     color: 'text-goat-purple',
     bgColor: 'bg-goat-purple',
@@ -38,7 +38,7 @@ const tiers = [
   {
     id: 'legacy',
     name: 'Legacy',
-    price: '$150',
+    price: '$45',
     icon: Star,
     color: 'text-goat-gold',
     bgColor: 'bg-goat-gold',

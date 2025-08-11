@@ -210,8 +210,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Price mapping (these would need to be created in Stripe Dashboard)
         const priceMap = {
           fan: process.env.STRIPE_FAN_PRICE_ID || 'price_fan_15_monthly',
-          super: process.env.STRIPE_SUPER_PRICE_ID || 'price_super_45_monthly', 
-          legacy: process.env.STRIPE_LEGACY_PRICE_ID || 'price_legacy_150_monthly',
+          super: process.env.STRIPE_SUPER_PRICE_ID || 'price_super_25_monthly', 
+          legacy: process.env.STRIPE_LEGACY_PRICE_ID || 'price_legacy_45_monthly',
         };
 
         const priceId = priceMap[tier as keyof typeof priceMap];
