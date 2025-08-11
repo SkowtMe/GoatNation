@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,93 +8,47 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import type { Goat } from "@shared/schema";
 
-const tiers = [
-    {
-      id: 'fan',
-      name: 'Fan',
-      price: '$15/month',
-      icon: Trophy,
-      color: 'text-goat-green',
-      badgeColor: '#22c55e'
-    },
-    {
-      id: 'super',
-      name: 'Super',
-      price: '$25/month',
-      icon: Crown,
-      color: 'text-goat-purple',
-      badgeColor: '#8b5cf6'
-    },
-    {
-      id: 'legacy',
-      name: 'Legacy',
-      price: '$45/month',
-      icon: Star,
-      color: 'text-goat-gold',
-      badgeColor: '#fbbf24'
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'stripe-pricing-table': {
+        'pricing-table-id': string;
+        'publishable-key': string;
+        'customer-email'?: string;
+      }
     }
-  ];
+  }
+}
 
-// G.O.A.T Badge Preview Component
-const GOATBadgePreview = ({ tier }: { tier: any }) => (
-  <div className="mb-6 p-4 navy-card rounded-lg">
-    <div className="text-center mb-3">
-      <h4 className="text-sm font-semibold text-gray-300 mb-2">Your G.O.A.T Badge</h4>
-      <div className="relative">
-        {/* Main Badge Circle */}
-        <div 
-          className="inline-flex items-center justify-center w-24 h-24 rounded-full relative mx-auto"
-          style={{ backgroundColor: tier.badgeColor }}
-        >
-          {/* G.O.A.T NATION text at top */}
-          <div className="absolute top-2 left-1/2 transform -translate-x-1/2">
-            <span className="text-[8px] font-bold text-black opacity-80">G.O.A.T NATION</span>
-          </div>
-
-          {/* Center goat emoji */}
-          <span className="text-2xl mb-1">🐐</span>
-
-          {/* Tier name at bottom */}
-          <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
-            <span className="text-[10px] font-bold text-black">Your G.O.A.T</span>
-          </div>
-        </div>
-
-        {/* Member info below badge */}
-        <div className="mt-3 text-center">
-          <div className="text-xs text-gray-300 mb-1">🏆 Your Name</div>
-          <div className="text-[10px] text-gray-400">
-            Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-          </div>
-          <div className="text-[10px] text-gray-400">ID: #{tier.name.toLowerCase()}001</div>
-        </div>
-      </div>
-    </div>
-
-    <div className="flex items-center justify-center space-x-2">
-      <Button
-        variant="outline"
-        size="sm"
-        className="text-xs"
-        onClick={() => {
-          alert('Badge download will be available after subscription!');
-        }}
-      >
-        <Download className="w-3 h-3 mr-1" />
-        Preview Download
-      </Button>
-    </div>
-
-    <div className="mt-3 text-center">
-      <p className="text-[10px] text-gray-500">
-        Download your badge to show G.O.A.T support on social media!
-      </p>
-    </div>
-  </div>
-);
+const tiers = [
+  {
+    id: 'fan',
+    name: 'Fan',
+    price: '$15/month',
+    icon: Trophy,
+    color: 'text-goat-green',
+    badgeColor: '#22c55e'
+  },
+  {
+    id: 'super',
+    name: 'Super',
+    price: '$25/month',
+    icon: Crown,
+    color: 'text-goat-purple',
+    badgeColor: '#8b5cf6'
+  },
+  {
+    id: 'legacy',
+    name: 'Legacy',
+    price: '$45/month',
+    icon: Star,
+    color: 'text-goat-gold',
+    badgeColor: '#fbbf24'
+  }
+];
 
 export default function MembershipTiers() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [selectedTier, setSelectedTier] = useState('fan');
   const [selectedGoat, setSelectedGoat] = useState('');
   const [userName, setUserName] = useState('');
@@ -163,26 +118,26 @@ export default function MembershipTiers() {
     { code: 'pa', name: 'Panama', flag: '🇵🇦' },
   ];
 
-  const handleSelectTier = (tierId: string) => {
-    if (!isAuthenticated) {
-      // Redirect to login first
-      window.location.href = '/api/login';
-      return;
-    }
-
-    // Navigate to subscription page
-    window.location.href = `/subscribe/${tierId}`;
-  };
-
   const handleBadgeSubmit = () => {
-    // Logic to handle badge creation, potentially calling an API
     console.log("Badge submitted:", { userName, selectedGoat, selectedCountry });
-    setShowBadgeForm(false); // Optionally hide form after submission
+    alert('Badge settings saved! You can download your badge after completing subscription.');
+    setShowBadgeForm(false);
   };
 
-  const selectedTierData = tiers.find(t => t.id === selectedTier) || tiers[0];
   const selectedGoatData = goats.find(g => g.id === selectedGoat);
   const selectedCountryData = countries.find(c => c.code === selectedCountry);
+
+  // Load Stripe script
+  React.useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://js.stripe.com/v3/pricing-table.js';
+    script.async = true;
+    document.head.appendChild(script);
+
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, []);
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -194,13 +149,25 @@ export default function MembershipTiers() {
               <h2 className="text-3xl font-bold text-white text-center mb-8">Choose Your G.O.A.T Status</h2>
 
               {/* Stripe Pricing Table */}
-              <div className="bg-white rounded-lg p-1">
-                <script async src="https://js.stripe.com/v3/pricing-table.js"></script>
+              <div className="bg-white rounded-lg p-2">
                 <stripe-pricing-table 
                   pricing-table-id="prctbl_1RurcFQBhWLn8ca5PmuXJ8jz"
                   publishable-key="pk_test_51RQmypQBhWLn8ca5FUmc7NL18nwSdtT92b93pwLIJRn8Yxj4ITU0lxa8O2Ffefekqx63S4bEUMQRQdJQgfuDIUgZ00ET6qDD7X"
-                  customer-email={isAuthenticated ? "customer@example.com" : undefined}
+                  customer-email={isAuthenticated && user?.email ? user.email : undefined}
                 />
+              </div>
+
+              {/* Badge Setup Button */}
+              <div className="text-center">
+                <Button
+                  onClick={() => setShowBadgeForm(true)}
+                  className="bg-gradient-to-r from-goat-purple to-goat-gold text-white px-8 py-3 rounded-lg font-bold hover:opacity-90 transition-opacity"
+                >
+                  Setup Your Badge
+                </Button>
+                <p className="text-sm text-gray-400 mt-2">
+                  Customize your G.O.A.T badge before or after subscription
+                </p>
               </div>
             </>
           ) : (
@@ -255,13 +222,21 @@ export default function MembershipTiers() {
                   </select>
                 </div>
 
-                {/* Create Badge Button */}
-                <button 
-                  onClick={handleBadgeSubmit}
-                  className="w-full bg-gradient-to-r from-goat-purple to-goat-gold text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition-opacity"
-                >
-                  Create My Badge
-                </button>
+                {/* Action Buttons */}
+                <div className="flex space-x-3">
+                  <button 
+                    onClick={handleBadgeSubmit}
+                    className="flex-1 bg-gradient-to-r from-goat-purple to-goat-gold text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition-opacity"
+                  >
+                    Save Badge Settings
+                  </button>
+                  <button 
+                    onClick={() => setShowBadgeForm(false)}
+                    className="px-6 py-4 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 transition-colors"
+                  >
+                    Back
+                  </button>
+                </div>
               </div>
             </>
           )}
@@ -277,41 +252,56 @@ export default function MembershipTiers() {
 
             <div className="p-8 navy-card rounded-lg max-w-sm mx-auto">
               <div className="relative flex justify-center mb-6">
-                {/* Main Badge Circle */}
+                {/* Main Badge Circle - matching the attachment design */}
                 <div 
-                  className="inline-flex flex-col items-center justify-center w-32 h-32 rounded-full relative text-black font-bold"
+                  className="inline-flex flex-col items-center justify-center w-40 h-40 rounded-full relative text-black font-bold border-4 border-yellow-600"
                   style={{ backgroundColor: '#fbbf24' }}
                 >
                   {/* G.O.A.T NATION text at top */}
-                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
-                    <span className="text-[10px] font-bold opacity-80">G.O.A.T NATION</span>
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
+                    <span className="text-xs font-bold opacity-90">G.O.A.T NATION</span>
                   </div>
 
                   {/* Center goat emoji */}
-                  <span className="text-4xl mb-2">🐐</span>
+                  <span className="text-5xl mb-2">🐐</span>
 
                   {/* Your G.O.A.T text */}
-                  <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2">
-                    <span className="text-xs font-bold">
+                  <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-center">
+                    <div className="text-sm font-bold">
                       {selectedGoatData ? selectedGoatData.name : 'Your G.O.A.T'}
-                    </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Member info below badge */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-center text-sm text-gray-300">
+              <div className="space-y-2 text-black">
+                <div className="flex items-center justify-center text-base font-semibold">
                   {selectedCountryData && <span className="mr-2">{selectedCountryData.flag}</span>}
                   <span>{userName || 'Your Name'}</span>
                 </div>
-                <div className="text-xs text-gray-400">
+                <div className="text-sm opacity-75">
                   Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
                 </div>
-                <div className="text-[10px] text-black opacity-75">
+                <div className="text-xs opacity-60">
                   ID: #member001
                 </div>
               </div>
+            </div>
+
+            {/* Download Button */}
+            <div className="mt-4">
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-xs"
+                onClick={() => {
+                  alert('Badge download will be available after subscription!');
+                }}
+              >
+                <Download className="w-3 h-3 mr-1" />
+                Preview Download
+              </Button>
             </div>
           </div>
 
@@ -322,13 +312,18 @@ export default function MembershipTiers() {
             </h4>
             <div className="p-4 navy-card rounded-lg">
               {!showBadgeForm ? (
-                <p className="text-gray-400 text-sm">
-                  Choose a subscription tier to unlock your G.O.A.T badge and join the community
-                </p>
+                <div className="space-y-2">
+                  <p className="text-gray-400 text-sm">
+                    Choose a subscription tier to unlock your G.O.A.T badge and join the community
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    Show your G.O.A.T support on social media with your personalized badge
+                  </p>
+                </div>
               ) : (
                 <div className="space-y-2">
                   <div className="text-sm text-gray-300">
-                    <span className="font-semibold">Welcome to G.O.A.T Nation!</span>
+                    <span className="font-semibold">Customize Your Badge</span>
                   </div>
                   <p className="text-xs text-gray-400">
                     Complete your badge setup to show your G.O.A.T support on social media
