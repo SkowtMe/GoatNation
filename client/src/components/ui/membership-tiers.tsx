@@ -63,27 +63,55 @@ const GOATBadgePreview = ({ tier }: { tier: any }) => (
   <div className="mb-6 p-4 navy-card rounded-lg">
     <div className="text-center mb-3">
       <h4 className="text-sm font-semibold text-gray-300 mb-2">Your G.O.A.T Badge</h4>
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full" style={{ backgroundColor: tier.badgeColor }}>
-        <span className="text-2xl">🐐</span>
-      </div>
-      <div className="mt-2">
-        <div className="text-xs font-bold text-white">{tier.name.toUpperCase()}</div>
-        <div className="text-xs text-gray-300">G.O.A.T NATION</div>
+      <div className="relative">
+        {/* Main Badge Circle */}
+        <div 
+          className="inline-flex items-center justify-center w-24 h-24 rounded-full relative mx-auto"
+          style={{ backgroundColor: tier.badgeColor }}
+        >
+          {/* G.O.A.T NATION text at top */}
+          <div className="absolute top-2 left-1/2 transform -translate-x-1/2">
+            <span className="text-[8px] font-bold text-black opacity-80">G.O.A.T NATION</span>
+          </div>
+          
+          {/* Center goat emoji */}
+          <span className="text-2xl mb-1">🐐</span>
+          
+          {/* Tier name at bottom */}
+          <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
+            <span className="text-[10px] font-bold text-black">Your G.O.A.T</span>
+          </div>
+        </div>
+        
+        {/* Member info below badge */}
+        <div className="mt-3 text-center">
+          <div className="text-xs text-gray-300 mb-1">🏆 Your Name</div>
+          <div className="text-[10px] text-gray-400">
+            Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+          </div>
+          <div className="text-[10px] text-gray-400">ID: #{tier.name.toLowerCase()}001</div>
+        </div>
       </div>
     </div>
-    <div className="flex items-center justify-center">
+    
+    <div className="flex items-center justify-center space-x-2">
       <Button
         variant="outline"
         size="sm"
         className="text-xs"
         onClick={() => {
-          // This would trigger badge download functionality
           alert('Badge download will be available after subscription!');
         }}
       >
         <Download className="w-3 h-3 mr-1" />
         Preview Download
       </Button>
+    </div>
+    
+    <div className="mt-3 text-center">
+      <p className="text-[10px] text-gray-500">
+        Download your badge to show G.O.A.T support on social media!
+      </p>
     </div>
   </div>
 );

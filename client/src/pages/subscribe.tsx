@@ -193,16 +193,46 @@ export default function Subscribe() {
             <p className="text-gray-400 mt-2">7-day free trial • Cancel anytime</p>
             
             {/* Badge Preview */}
-            <div className="mt-6 p-4 navy-card rounded-lg max-w-xs mx-auto">
-              <h4 className="text-sm font-semibold text-gray-300 mb-3">Includes Your G.O.A.T Badge</h4>
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full" style={{ backgroundColor: currentTier.badgeColor }}>
-                <span className="text-xl">🐐</span>
+            <div className="mt-6 p-6 navy-card rounded-lg max-w-sm mx-auto">
+              <h4 className="text-sm font-semibold text-gray-300 mb-4 text-center">Includes Your G.O.A.T Badge</h4>
+              
+              <div className="relative flex justify-center">
+                {/* Main Badge Circle */}
+                <div 
+                  className="inline-flex items-center justify-center w-28 h-28 rounded-full relative"
+                  style={{ backgroundColor: currentTier.badgeColor }}
+                >
+                  {/* G.O.A.T NATION text at top */}
+                  <div className="absolute top-2 left-1/2 transform -translate-x-1/2">
+                    <span className="text-[9px] font-bold text-black opacity-80">G.O.A.T NATION</span>
+                  </div>
+                  
+                  {/* Center goat emoji */}
+                  <span className="text-3xl mb-1">🐐</span>
+                  
+                  {/* Tier name at bottom */}
+                  <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2">
+                    <span className="text-xs font-bold text-black">Your G.O.A.T</span>
+                  </div>
+                </div>
               </div>
-              <div className="mt-2">
-                <div className="text-xs font-bold text-white">{tier.toUpperCase()}</div>
-                <div className="text-xs text-gray-300">G.O.A.T NATION</div>
+              
+              {/* Member info below badge */}
+              <div className="mt-4 text-center">
+                <div className="text-sm text-gray-300 mb-1 flex items-center justify-center">
+                  <span className="mr-1">🏆</span> Your Name
+                </div>
+                <div className="text-xs text-gray-400 mb-1">
+                  Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                </div>
+                <div className="text-xs text-gray-400">ID: #{tier.toLowerCase()}001</div>
               </div>
-              <p className="text-xs text-gray-400 mt-2">Download after subscription to show your G.O.A.T support!</p>
+              
+              <div className="mt-4 text-center">
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Download your personalized badge after subscription to show your G.O.A.T support on social media!
+                </p>
+              </div>
             </div>
           </div>
 
