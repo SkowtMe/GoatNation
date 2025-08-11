@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Check, Trophy, Crown, Star } from "lucide-react";
+import { Check, Trophy, Crown, Star, Download } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 const tiers = [
@@ -12,11 +12,13 @@ const tiers = [
     icon: Trophy,
     color: 'text-goat-green',
     bgColor: 'bg-goat-green',
+    badgeColor: '#22c55e',
     features: [
       'Daily GOAT battles',
       'Basic voting rights',
       'Impact tracking',
-      'Mobile app access'
+      'Mobile app access',
+      'Fan G.O.A.T badge'
     ]
   },
   {
@@ -26,13 +28,15 @@ const tiers = [
     icon: Crown,
     color: 'text-goat-purple',
     bgColor: 'bg-goat-purple',
+    badgeColor: '#8b5cf6',
     popular: true,
     features: [
       'Everything in Fan',
       '2x voting power',
       'Exclusive battles',
       'GOAT leaderboard',
-      'Monthly impact reports'
+      'Monthly impact reports',
+      'Super G.O.A.T badge'
     ]
   },
   {
@@ -42,15 +46,47 @@ const tiers = [
     icon: Star,
     color: 'text-goat-gold',
     bgColor: 'bg-goat-gold',
+    badgeColor: '#fbbf24',
     features: [
       'Everything in Super',
       '5x voting power',
       'Create custom battles',
       'VIP community access',
-      'Direct impact allocation'
+      'Direct impact allocation',
+      'Legacy G.O.A.T badge'
     ]
   }
 ];
+
+// G.O.A.T Badge Preview Component
+const GOATBadgePreview = ({ tier }: { tier: any }) => (
+  <div className="mb-6 p-4 navy-card rounded-lg">
+    <div className="text-center mb-3">
+      <h4 className="text-sm font-semibold text-gray-300 mb-2">Your G.O.A.T Badge</h4>
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full" style={{ backgroundColor: tier.badgeColor }}>
+        <span className="text-2xl">🐐</span>
+      </div>
+      <div className="mt-2">
+        <div className="text-xs font-bold text-white">{tier.name.toUpperCase()}</div>
+        <div className="text-xs text-gray-300">G.O.A.T NATION</div>
+      </div>
+    </div>
+    <div className="flex items-center justify-center">
+      <Button
+        variant="outline"
+        size="sm"
+        className="text-xs"
+        onClick={() => {
+          // This would trigger badge download functionality
+          alert('Badge download will be available after subscription!');
+        }}
+      >
+        <Download className="w-3 h-3 mr-1" />
+        Preview Download
+      </Button>
+    </div>
+  </div>
+);
 
 export default function MembershipTiers() {
   const { isAuthenticated } = useAuth();
@@ -96,6 +132,8 @@ export default function MembershipTiers() {
             </CardHeader>
             
             <CardContent className="pt-0">
+              <GOATBadgePreview tier={tier} />
+              
               <ul className="space-y-4 mb-8">
                 {tier.features.map((feature, index) => (
                   <li key={index} className="flex items-center">

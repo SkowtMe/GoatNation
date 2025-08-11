@@ -77,9 +77,9 @@ export default function Subscribe() {
   const { toast } = useToast();
 
   const tierInfo = {
-    fan: { price: '$15', icon: Trophy, color: 'text-goat-green' },
-    super: { price: '$45', icon: Crown, color: 'text-goat-purple' },
-    legacy: { price: '$150', icon: Star, color: 'text-goat-gold' },
+    fan: { price: '$15', icon: Trophy, color: 'text-goat-green', badgeColor: '#22c55e' },
+    super: { price: '$25', icon: Crown, color: 'text-goat-purple', badgeColor: '#8b5cf6' },
+    legacy: { price: '$45', icon: Star, color: 'text-goat-gold', badgeColor: '#fbbf24' },
   };
 
   const currentTier = tierInfo[tier as keyof typeof tierInfo] || tierInfo.fan;
@@ -191,6 +191,19 @@ export default function Subscribe() {
             <h2 className="text-4xl font-bold mb-2">Subscribe to {tier.charAt(0).toUpperCase() + tier.slice(1)}</h2>
             <p className="text-2xl font-bold text-gray-300">{currentTier.price}/month</p>
             <p className="text-gray-400 mt-2">7-day free trial • Cancel anytime</p>
+            
+            {/* Badge Preview */}
+            <div className="mt-6 p-4 navy-card rounded-lg max-w-xs mx-auto">
+              <h4 className="text-sm font-semibold text-gray-300 mb-3">Includes Your G.O.A.T Badge</h4>
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full" style={{ backgroundColor: currentTier.badgeColor }}>
+                <span className="text-xl">🐐</span>
+              </div>
+              <div className="mt-2">
+                <div className="text-xs font-bold text-white">{tier.toUpperCase()}</div>
+                <div className="text-xs text-gray-300">G.O.A.T NATION</div>
+              </div>
+              <p className="text-xs text-gray-400 mt-2">Download after subscription to show your G.O.A.T support!</p>
+            </div>
           </div>
 
           <Card className="navy-card max-w-md mx-auto">
