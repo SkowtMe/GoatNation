@@ -289,49 +289,7 @@ export default function MembershipTiers() {
               </div>
             </div>
 
-            {/* Download Button */}
-            <div className="mt-4">
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-xs"
-                onClick={() => {
-                  alert('Badge download will be available after subscription!');
-                }}
-              >
-                <Download className="w-3 h-3 mr-1" />
-                Preview Download
-              </Button>
             </div>
-          </div>
-
-          {/* Your Impact Section */}
-          <div className="text-center">
-            <h4 className="text-white font-semibold mb-4 flex items-center justify-center">
-              🌟 Your Impact
-            </h4>
-            <div className="p-4 navy-card rounded-lg">
-              {!showBadgeForm ? (
-                <div className="space-y-2">
-                  <p className="text-gray-400 text-sm">
-                    Choose a subscription tier to unlock your G.O.A.T badge and join the community
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    Show your G.O.A.T support on social media with your personalized badge
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <div className="text-sm text-gray-300">
-                    <span className="font-semibold">Customize Your Badge</span>
-                  </div>
-                  <p className="text-xs text-gray-400">
-                    Complete your badge setup to show your G.O.A.T support on social media
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
         </div>
       </div>
     </div>
