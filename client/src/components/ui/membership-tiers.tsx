@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Check, Trophy, Crown, Star, Download } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import type { Goat } from "@shared/schema";
 
 const tiers = [
   {
@@ -120,6 +122,72 @@ const GOATBadgePreview = ({ tier }: { tier: any }) => (
 export default function MembershipTiers() {
   const { isAuthenticated } = useAuth();
   const [selectedTier, setSelectedTier] = useState('fan');
+  const [selectedGoat, setSelectedGoat] = useState('');
+  const [userName, setUserName] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('');
+
+  // Fetch GOATs from database
+  const { data: goats = [] } = useQuery<Goat[]>({
+    queryKey: ['goats'],
+    queryFn: async () => {
+      const response = await fetch('/api/goats');
+      if (!response.ok) throw new Error('Failed to fetch GOATs');
+      return response.json();
+    }
+  });
+
+  const countries = [
+    { code: 'us', name: 'United States', flag: '🇺🇸' },
+    { code: 'uk', name: 'United Kingdom', flag: '🇬🇧' },
+    { code: 'ca', name: 'Canada', flag: '🇨🇦' },
+    { code: 'au', name: 'Australia', flag: '🇦🇺' },
+    { code: 'de', name: 'Germany', flag: '🇩🇪' },
+    { code: 'fr', name: 'France', flag: '🇫🇷' },
+    { code: 'es', name: 'Spain', flag: '🇪🇸' },
+    { code: 'it', name: 'Italy', flag: '🇮🇹' },
+    { code: 'br', name: 'Brazil', flag: '🇧🇷' },
+    { code: 'ar', name: 'Argentina', flag: '🇦🇷' },
+    { code: 'mx', name: 'Mexico', flag: '🇲🇽' },
+    { code: 'jp', name: 'Japan', flag: '🇯🇵' },
+    { code: 'kr', name: 'South Korea', flag: '🇰🇷' },
+    { code: 'in', name: 'India', flag: '🇮🇳' },
+    { code: 'cn', name: 'China', flag: '🇨🇳' },
+    { code: 'nl', name: 'Netherlands', flag: '🇳🇱' },
+    { code: 'be', name: 'Belgium', flag: '🇧🇪' },
+    { code: 'pt', name: 'Portugal', flag: '🇵🇹' },
+    { code: 'se', name: 'Sweden', flag: '🇸🇪' },
+    { code: 'no', name: 'Norway', flag: '🇳🇴' },
+    { code: 'dk', name: 'Denmark', flag: '🇩🇰' },
+    { code: 'fi', name: 'Finland', flag: '🇫🇮' },
+    { code: 'ch', name: 'Switzerland', flag: '🇨🇭' },
+    { code: 'at', name: 'Austria', flag: '🇦🇹' },
+    { code: 'pl', name: 'Poland', flag: '🇵🇱' },
+    { code: 'cz', name: 'Czech Republic', flag: '🇨🇿' },
+    { code: 'hu', name: 'Hungary', flag: '🇭🇺' },
+    { code: 'gr', name: 'Greece', flag: '🇬🇷' },
+    { code: 'tr', name: 'Turkey', flag: '🇹🇷' },
+    { code: 'ru', name: 'Russia', flag: '🇷🇺' },
+    { code: 'za', name: 'South Africa', flag: '🇿🇦' },
+    { code: 'eg', name: 'Egypt', flag: '🇪🇬' },
+    { code: 'ng', name: 'Nigeria', flag: '🇳🇬' },
+    { code: 'ke', name: 'Kenya', flag: '🇰🇪' },
+    { code: 'ma', name: 'Morocco', flag: '🇲🇦' },
+    { code: 'th', name: 'Thailand', flag: '🇹🇭' },
+    { code: 'vn', name: 'Vietnam', flag: '🇻🇳' },
+    { code: 'ph', name: 'Philippines', flag: '🇵🇭' },
+    { code: 'my', name: 'Malaysia', flag: '🇲🇾' },
+    { code: 'sg', name: 'Singapore', flag: '🇸🇬' },
+    { code: 'id', name: 'Indonesia', flag: '🇮🇩' },
+    { code: 'nz', name: 'New Zealand', flag: '🇳🇿' },
+    { code: 'cl', name: 'Chile', flag: '🇨🇱' },
+    { code: 'pe', name: 'Peru', flag: '🇵🇪' },
+    { code: 'co', name: 'Colombia', flag: '🇨🇴' },
+    { code: 've', name: 'Venezuela', flag: '🇻🇪' },
+    { code: 'uy', name: 'Uruguay', flag: '🇺🇾' },
+    { code: 'ec', name: 'Ecuador', flag: '🇪🇨' },
+    { code: 'cr', name: 'Costa Rica', flag: '🇨🇷' },
+    { code: 'pa', name: 'Panama', flag: '🇵🇦' },
+  ];
 
   const handleSelectTier = (tierId: string) => {
     if (!isAuthenticated) {
@@ -133,6 +201,8 @@ export default function MembershipTiers() {
   };
 
   const selectedTierData = tiers.find(t => t.id === selectedTier) || tiers[0];
+  const selectedGoatData = goats.find(g => g.id === selectedGoat);
+  const selectedCountryData = countries.find(c => c.code === selectedCountry);
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -144,6 +214,8 @@ export default function MembershipTiers() {
             <label className="block text-white font-medium mb-3">Your Name</label>
             <input 
               type="text" 
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
               className="w-full p-3 bg-transparent border-2 border-gray-600 rounded-lg text-white placeholder-gray-400 focus:border-goat-purple focus:outline-none"
               placeholder="Enter your name"
             />
@@ -152,34 +224,35 @@ export default function MembershipTiers() {
           {/* Your G.O.A.T */}
           <div>
             <label className="block text-white font-medium mb-3">Your G.O.A.T (any athlete/person)</label>
-            <input 
-              type="text" 
-              className="w-full p-3 bg-transparent border-2 border-gray-600 rounded-lg text-white placeholder-gray-400 focus:border-goat-purple focus:outline-none"
-              placeholder="e.g., Messi, LeBron, Serena, Einstein..."
-            />
+            <select 
+              value={selectedGoat}
+              onChange={(e) => setSelectedGoat(e.target.value)}
+              className="w-full p-3 bg-transparent border-2 border-gray-600 rounded-lg text-white focus:border-goat-purple focus:outline-none"
+            >
+              <option value="" className="bg-gray-800">Select your G.O.A.T</option>
+              {goats.map((goat) => (
+                <option key={goat.id} value={goat.id} className="bg-gray-800">
+                  {goat.name} - {goat.sport}
+                </option>
+              ))}
+            </select>
             <p className="text-gray-400 text-sm mt-2">Who do you consider the Greatest of All Time?</p>
           </div>
 
           {/* Your Country */}
           <div>
             <label className="block text-white font-medium mb-3">Your Country</label>
-            <select className="w-full p-3 bg-transparent border-2 border-gray-600 rounded-lg text-white focus:border-goat-purple focus:outline-none">
+            <select 
+              value={selectedCountry}
+              onChange={(e) => setSelectedCountry(e.target.value)}
+              className="w-full p-3 bg-transparent border-2 border-gray-600 rounded-lg text-white focus:border-goat-purple focus:outline-none"
+            >
               <option value="" className="bg-gray-800">Select your country</option>
-              <option value="us" className="bg-gray-800">🇺🇸 United States</option>
-              <option value="uk" className="bg-gray-800">🇬🇧 United Kingdom</option>
-              <option value="ca" className="bg-gray-800">🇨🇦 Canada</option>
-              <option value="au" className="bg-gray-800">🇦🇺 Australia</option>
-              <option value="de" className="bg-gray-800">🇩🇪 Germany</option>
-              <option value="fr" className="bg-gray-800">🇫🇷 France</option>
-              <option value="es" className="bg-gray-800">🇪🇸 Spain</option>
-              <option value="it" className="bg-gray-800">🇮🇹 Italy</option>
-              <option value="br" className="bg-gray-800">🇧🇷 Brazil</option>
-              <option value="ar" className="bg-gray-800">🇦🇷 Argentina</option>
-              <option value="mx" className="bg-gray-800">🇲🇽 Mexico</option>
-              <option value="jp" className="bg-gray-800">🇯🇵 Japan</option>
-              <option value="kr" className="bg-gray-800">🇰🇷 South Korea</option>
-              <option value="in" className="bg-gray-800">🇮🇳 India</option>
-              <option value="cn" className="bg-gray-800">🇨🇳 China</option>
+              {countries.map((country) => (
+                <option key={country.code} value={country.code} className="bg-gray-800">
+                  {country.flag} {country.name}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -237,36 +310,43 @@ export default function MembershipTiers() {
             
             {/* Badge Preview */}
             <div className="p-6 navy-card rounded-lg max-w-sm mx-auto">
-              <div className="relative flex justify-center mb-6">
+              <div className="relative flex justify-center mb-4">
                 {/* Main Badge Circle */}
                 <div 
-                  className="inline-flex items-center justify-center w-32 h-32 rounded-full relative"
+                  className="w-40 h-40 rounded-full relative flex flex-col justify-center items-center"
                   style={{ backgroundColor: selectedTierData.badgeColor }}
                 >
                   {/* G.O.A.T NATION text at top */}
-                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
-                    <span className="text-[10px] font-bold text-black opacity-80">G.O.A.T NATION</span>
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
+                    <span className="text-xs font-bold text-black">G.O.A.T NATION</span>
                   </div>
                   
                   {/* Center goat emoji */}
-                  <span className="text-4xl mb-1">🐐</span>
+                  <div className="text-4xl mb-2">🐐</div>
                   
-                  {/* Tier name at bottom */}
-                  <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2">
-                    <span className="text-sm font-bold text-black">Your G.O.A.T</span>
+                  {/* Your G.O.A.T text */}
+                  <div className="text-center">
+                    <div className="text-sm font-bold text-black mb-1">Your G.O.A.T</div>
+                    
+                    {/* Country flag and user name */}
+                    <div className="flex items-center justify-center space-x-1 mb-1">
+                      {selectedCountryData && <span className="text-sm">{selectedCountryData.flag}</span>}
+                      <span className="text-xs font-semibold text-black">
+                        {userName || 'Your Name'}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {/* Bottom member info */}
+                  <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-center">
+                    <div className="text-[10px] text-black opacity-75">
+                      Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                    </div>
+                    <div className="text-[10px] text-black opacity-75">
+                      ID: #{selectedTier}001
+                    </div>
                   </div>
                 </div>
-              </div>
-              
-              {/* Member info below badge */}
-              <div className="text-center">
-                <div className="text-sm text-gray-300 mb-2 flex items-center justify-center">
-                  <span className="mr-2">🏆</span> Your Name
-                </div>
-                <div className="text-xs text-gray-400 mb-1">
-                  Member since {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-                </div>
-                <div className="text-xs text-gray-400">ID: #{selectedTier}001</div>
               </div>
             </div>
           </div>
